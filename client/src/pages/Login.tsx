@@ -37,8 +37,11 @@ export function Login() {
         {error && <p className="text-sm text-red-600">{error}</p>}
 
         <div>
-          <label className="block text-sm font-medium text-slate-700">{t('authForm.email')}</label>
+          <label htmlFor="login-email" className="block text-sm font-medium text-slate-700">
+            {t('authForm.email')}
+          </label>
           <input
+            id="login-email"
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -48,10 +51,11 @@ export function Login() {
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-slate-700">
+          <label htmlFor="login-password" className="block text-sm font-medium text-slate-700">
             {t('authForm.password')}
           </label>
           <input
+            id="login-password"
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
