@@ -12,7 +12,7 @@ Report local problems in Finnish municipalities, back the ones that matter to yo
 
 ## Quick start
 
-You need [Node.js](https://nodejs.org/) 20 or newer and a MongoDB database (either MongoDB installed on your computer, or a free [MongoDB Atlas](https://www.mongodb.com/atlas) cluster).
+You need [Node.js](https://nodejs.org/) 22 or newer and a MongoDB database (either MongoDB installed on your computer, or a free [MongoDB Atlas](https://www.mongodb.com/atlas) cluster).
 
 **1. Get the code and install the packages**
 
@@ -100,7 +100,7 @@ Open <http://localhost:5173>.
 | Client | React, Vite, TypeScript, Tailwind CSS, React Router, react-i18next, Leaflet |
 | Server | Node.js, Express, TypeScript, Mongoose |
 | Database | MongoDB (Atlas in production) |
-| Tests | Vitest, Supertest, mongodb-memory-server |
+| Tests | Vitest, Supertest, mongodb-memory-server (server); Vitest, Testing Library (client) |
 | CI and hosting | GitHub Actions, Render |
 
 ## Architecture
@@ -200,6 +200,7 @@ Official City of Helsinki reports are not stored in the database. They are fetch
 
 ```powershell
 npm run test:server    # 65 server tests, using an in-memory database
+npm run test:client    # 26 frontend tests (Vitest and Testing Library)
 npm run lint:server
 npm run lint:client
 npm run build:server
@@ -207,6 +208,13 @@ npm run build:client
 ```
 
 Every pull request runs lint, build and tests in GitHub Actions. The `main` branch is protected, so changes arrive only through pull requests with green checks.
+
+## Known limitations
+
+- Moderators are created by changing the user's role in the database. There is no admin screen.
+- Official reports cover Helsinki only, and the Open311 service returns at most 200 reports from the last 90 days. The category of an official report is guessed from keywords and can be wrong.
+- The official-data cache is in memory, so it is lost when the server restarts.
+- On the free hosting plan the server sleeps after 15 minutes without traffic, so the first request can take up to a minute.
 
 ## Data sources and credits
 
